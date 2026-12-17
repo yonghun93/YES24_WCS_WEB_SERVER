@@ -1,0 +1,43 @@
+# Environment & Secret Files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# SSL Certificates & Private Keys
+ssl/
+*.key
+*.pem
+*.crt
+*.cert
+*.csr
+*.pfx
+*.p12
+
+# Dependencies
+node_modules/
+
+# Build & Output Directories
+build/
+dist/
+out/
+coverage/
+
+# Logs & Audit Files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*-audit.json
+
+# Windows Service Daemon (node-windows)
+daemon/
+*.exe
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

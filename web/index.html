@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta property="og:title" content="WCS_PDA">
+  <meta name="description" content="YES24 Web WCS PDA">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WCS_PDA">
+
+  <!-- ✅ 모바일 웹앱 설정 -->
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/yes24_app_180.png">
+
+  <!-- yes24_app -->
+  <link rel="icon" type="image/png" href="yes24_app.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/yes24_app_32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/yes24_app_16.png">
+
+  <title>yes24_wcs_pda</title>
+  <!-- ✅ PWA Manifest 추가 -->
+  <link rel="manifest" href="manifest.json">
+
+  <script>
+    // The value below is injected by flutter build, do not touch.
+    const serviceWorkerVersion = "1235178928";
+  </script>
+
+  <style>
+    .spinner {
+      border: 8px solid #f3f3f3;
+      border-top: 8px solid #3498db;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+  </style>
+
+  <!-- This script adds the flutter initialization JS code -->
+  <script src="flutter.js" defer></script>
+</head>
+<body>
+  <!-- 로딩 스피너 -->
+  <div id="loader" style="position: fixed; width: 100vw; height: 100vh; background: white; z-index: 9999; display: flex; justify-content: center; align-items: center;">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- 기존 스크립트 및 Flutter 초기화 코드 -->
+  <!-- flutter-canvaskit 오류 해결을 위해 추가 -->
+  <!-- window.flutterWebRenderer = "html";에서 auto로 변경-->
+  <script type="text/javascript">
+    window.flutterWebRenderer = "auto";
+  </script>
+  <script>
+    window.addEventListener('load', function(ev) {
+      // Download main.dart.js
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,
+        },
+        onEntrypointLoaded: function(engineInitializer) {
+          engineInitializer.initializeEngine().then(function(appRunner) {
+            appRunner.runApp();
+          });
+        }
+      });
+    });
+  </script>
+  <!-- Flutter 첫 프레임 때 스피너 제거 -->
+  <script>
+    window.addEventListener('flutter-first-frame', function() {
+      var loader = document.getElementById('loader');
+      if (loader) {
+        loader.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

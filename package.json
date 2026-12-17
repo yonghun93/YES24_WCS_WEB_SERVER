@@ -1,0 +1,32 @@
+{
+  "name": "pda_server",
+  "version": "1.0.0",
+  "description": "Yes24 Pda Server",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@azure/abort-controller": "^2.1.2",
+    "@azure/core-client": "^1.10.1",
+    "@azure/core-rest-pipeline": "^1.22.2",
+    "@azure/core-util": "^1.13.1",
+    "@azure/identity": "^4.13.0",
+    "axios": "^1.15.0",
+    "body-parser": "^2.2.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.1",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mssql": "^11.0.1",
+    "node-windows": "^1.0.0-beta.8",
+    "npm-pack-all": "^1.12.7",
+    "socket.io": "^4.8.1",
+    "tedious": "^18.6.1",
+    "winston": "^3.17.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  }
+}
